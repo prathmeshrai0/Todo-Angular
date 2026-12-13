@@ -1,0 +1,11 @@
+<div class="card todo-card"   >
+  <div class="card-body">
+    <h4 class="card-title text-truncate" [class.text-decoration-line-through] = "todo.isActive">{{todo.title}}</h4>
+     <p class="card-text text-truncate" [class.text-decoration-line-through] = "todo.isActive">{{todo.desc}}</p>
+    <button type="button" class="btn-solid  btn-sm theme-danger" (click)="deleteTodo(todo)">Delete</button>
+    <div class="mb-3 form-field">
+    <input type="checkbox" id="exampleCheck1" class="check" [checked]="todo.isActive" (click)="onCheckBoxClick(todo)">
+    <label for="exampleCheck1">Mark as Done</label>
+  </div>
+  </div>
+</div>

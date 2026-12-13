@@ -1,0 +1,25 @@
+<div class="container  ">
+  <div class="sm:text-start text-center">
+    <h1 class="  mb-4">Todo list by Prathmesh</h1>
+  <app-add-todo [count]="todos.length" (addTodo)="parentTodoAdd($event)"></app-add-todo>
+
+  <h3 class="my-3">Your Todos</h3>
+  </div>
+
+  <div *ngIf="this.todos.length === 0; else elseBlock">No Todos to display</div>
+
+  <ng-template #elseBlock>
+    <div class=" container d-flex flex-wrap flex-row gap-3 vh-100 overflow-auto justify-content-center ">
+      <div  *ngFor="let todo of todos"  >
+        <app-todo-item
+          [todo]="todo"
+          (todoDelete)="parentTodoDelete($event)"
+          (todoActive)="parentTodoActive($event)"
+        >
+        </app-todo-item>
+      </div>
+    </div>
+  </ng-template>
+</div>
+
+ 
